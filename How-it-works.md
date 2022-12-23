@@ -15,6 +15,9 @@ Besides these overheads, each component is just executing vanilla code.
 
 Since [Docker is nearly identical to native performance](https://stackoverflow.com/questions/21889053/what-is-the-runtime-performance-cost-of-a-docker-container), this is very low.
 
+Also, we aren't using docker for virtualization, just for simple distribution and management of the processes
+across multiple machines. The dockers should all match the architecture and OS of the underlying machine.
+
 ### State overhead
 
 Each process will write to the state database **a lot**. This means that each process is limited by the

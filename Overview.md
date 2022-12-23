@@ -3,9 +3,6 @@
 Rillet is an idea more than a technology, on how to write fast, robust, scalable and distributable
 pipelines.
 
-Really, Rillet is a way to execute processes on multiple machines, as if they were all running
-on a single machine.
-
 # Why
 
 Current stream processing solutions feel like they are more complicated than they need to be.

@@ -1,6 +1,6 @@
 # What
 
-Rillet is an idea more than a technology, on how to write fast, robust, scalable and distributable
+Rillet is an idea more than a technology, on how to write zero cost, robust, scalable and distributable
 pipelines.
 
 # Why

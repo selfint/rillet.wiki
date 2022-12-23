@@ -53,4 +53,4 @@ Once it starts, it will read the state from the database and continue running.
 1. Each component runs inside a docker container, and is automatically restarted after crashing.
 2. Each component is stateless, so fault-tolerance is implicit.
 3. Scaling and distributing the processing is done by the docker management solution.
-4. Performance overheads
+4. Performance overheads are zero cost.

@@ -34,12 +34,6 @@ using stdio.
 
 3. Over engineered
 
-"Stream processing" isn't a complicate problem, and it's solution also shouldn't be complicated.
+"Stream processing" isn't a complicate problem (or is it?), and it's solution also shouldn't be complicated.
 
-Rillet pipelines use only existing solutions, and add as little overhead/biolerplate as possible.
-
-# What does Rillet do differently
-
-1. 100% stateless. **All** state is handled by an external, fast and fault-tolerant service (which service is TBD, probably Redis).
-3. Imperative. Rillet doesn't have a "pipeline" API/DSL, pipelines are built using Unix pipes, and Kafka Topics.
-4. Zero overhead. Rillet pipelines don't pay for tools they don't use.
+Rillet pipelines use only existing solutions, and add as little overhead/boilerplate as possible.

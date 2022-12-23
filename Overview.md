@@ -3,6 +3,19 @@
 Rillet is an idea more than a technology, on how to write fast, robust, scalable/distributable,
 and debug-able/testable pipelines.
 
+The guiding principle is that, in stream processing:
+
+> correctness > reliability > performance > ... > setup duration
+
+The results must **always** be correct.
+
+Each pipelines must **always** be able to recover from crashes.
+
+The pipelines need to run as fast as possible.
+
+Each pipeline is started once and runs forever, more work up front means nothing,
+reducing it is the **last** priority (but still a priority, just the last one).
+
 # Why
 
 Current stream processing solutions feel like they are more complicated than they need to be.

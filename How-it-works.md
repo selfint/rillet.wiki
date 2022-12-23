@@ -7,9 +7,25 @@ for its own IO**, there is no 'sources/sinks' api. The process can be written in
 
 ## Fast
 
-The only overhead for processing is the overhead introduced by docker. Since [Docker is nearly identical to native performance](https://stackoverflow.com/questions/21889053/what-is-the-runtime-performance-cost-of-a-docker-container), this is very low.
+*Fast* is relative, turning a process into Rillet components is [*zero cost*](https://stackoverflow.com/questions/69178380/what-does-zero-cost-abstraction-mean).
 
-Also, since each processes manages its own IO, messaging is zero-cost.
+Besides these overheads, each component is just executing vanilla code.
+
+### Docker overhead
+
+Since [Docker is nearly identical to native performance](https://stackoverflow.com/questions/21889053/what-is-the-runtime-performance-cost-of-a-docker-container), this is very low.
+
+### State overhead
+
+Each process will write to the state database **a lot**. This means that each process is limited by the
+write speed of the database. But, since sub-millisecond write databases exist (e.g. [Redis](https://aws.amazon.com/elasticache/redis-details/)), this should be OK.
+
+Since, in order to guarantee 100% fault tolerance, there must be a record of the state of each component **at all times**, any other
+solution must either also have this many writes, or not have 100% fault tolerance. Meaning this is also zero-cost state management.
+
+### Messaging overhead
+
+Each process manages its own IO, using that solution's API for the processes' language. This means zero-cost messaging.
 
 ## Scalable and distributable
 
@@ -31,3 +47,10 @@ This means that the state contained in the database is always correct, excluding
 
 If a process crashes, the docker management solution (e.g. Kubernetes) spins up a new docker with the same process.
 Once it starts, it will read the state from the database and continue running.
+
+## Tl;dr
+
+1. Each component runs inside a docker container, and is automatically restarted after crashing.
+2. Each component is stateless, so fault-tolerance is implicit.
+3. Scaling and distributing the processing is done by the docker management solution.
+4. Performance overheads

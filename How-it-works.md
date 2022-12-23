@@ -27,10 +27,18 @@ solution must either also have this many writes, or not have 100% fault toleranc
 
 Each process manages its own IO, using that solution's API for the processes' language. This means zero-cost messaging.
 
-## Scalable and distributable
+## Scalable/distributable
 
 Since each component is just a docker container, scaling the components is trivial.
 This also means that the processes are distributed by default.
+
+## Debug-able/testable
+
+Each component is written in your language of choice, and with zero additional libraries.
+
+To debug your code, just attach your debugger to the process inside the docker.
+
+To test your code, write a normal unit test.
 
 ## Robust
 
